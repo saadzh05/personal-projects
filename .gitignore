@@ -1,0 +1,49 @@
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+.venv/
+venv/
+venv311/
+env/
+
+# Jupyter
+.ipynb_checkpoints/
+
+# Large data files
+*.csv
+*.json
+*.zip
+*.gz
+*.tar
+*.parquet
+
+# ML models
+traffic_model/
+*.pkl
+*.joblib
+
+# Java / Spark
+*.jar
+jdk*/
+
+# Docker volumes data
+hdfs_data/
+
+# Environment
+.env
+kaggle.json
+
+# OS
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# IDEs
+.idea/
+.vscode/
+*.code-workspace
+
+# Results / outputs that regenerate
+results/
+output/

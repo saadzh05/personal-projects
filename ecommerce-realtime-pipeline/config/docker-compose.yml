@@ -1,0 +1,126 @@
+services:
+
+  zookeeper:
+    image: confluentinc/cp-zookeeper:7.5.0
+    container_name: ecommerce-zookeeper
+    hostname: ecommerce-zookeeper
+    networks:
+      - ecommerce-network
+    environment:
+      ZOOKEEPER_CLIENT_PORT: 2181
+      ZOOKEEPER_TICK_TIME: 2000
+    ports:
+      - "2182:2181"
+    healthcheck:
+      test: ["CMD", "nc", "-z", "localhost", "2181"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  kafka:
+    image: confluentinc/cp-kafka:7.5.0
+    container_name: ecommerce-kafka
+    hostname: ecommerce-kafka
+    networks:
+      - ecommerce-network
+    depends_on:
+      zookeeper:
+        condition: service_healthy
+    ports:
+      - "9093:9093"
+    environment:
+      KAFKA_BROKER_ID: 1
+      KAFKA_ZOOKEEPER_CONNECT: ecommerce-zookeeper:2181
+      KAFKA_ADVERTISED_LISTENERS: PLAINTEXT://localhost:9093,PLAINTEXT_INTERNAL://ecommerce-kafka:9092
+      KAFKA_LISTENER_SECURITY_PROTOCOL_MAP: PLAINTEXT:PLAINTEXT,PLAINTEXT_INTERNAL:PLAINTEXT
+      KAFKA_LISTENERS: PLAINTEXT://0.0.0.0:9093,PLAINTEXT_INTERNAL://0.0.0.0:9092
+      KAFKA_OFFSETS_TOPIC_REPLICATION_FACTOR: 1
+      KAFKA_AUTO_CREATE_TOPICS_ENABLE: 'true'
+      KAFKA_DELETE_TOPIC_ENABLE: 'true'
+    healthcheck:
+      test: ["CMD", "kafka-topics", "--bootstrap-server", "localhost:9092", "--list"]
+      interval: 10s
+      timeout: 10s
+      retries: 5
+
+  namenode:
+    image: bde2020/hadoop-namenode:2.0.0-hadoop3.2.1-java8
+    container_name: ecommerce-namenode
+    hostname: ecommerce-namenode
+    networks:
+      - ecommerce-network
+    environment:
+      - CLUSTER_NAME=ecommerce_cluster
+      - CORE_CONF_fs_defaultFS=hdfs://ecommerce-namenode:9000
+    ports:
+      - "9871:9870"
+      - "9001:9000"
+    volumes:
+      - namenode:/hadoop/dfs/name
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:9870"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+
+  datanode:
+    image: bde2020/hadoop-datanode:2.0.0-hadoop3.2.1-java8
+    container_name: ecommerce-datanode
+    hostname: ecommerce-datanode
+    networks:
+      - ecommerce-network
+    depends_on:
+      namenode:
+        condition: service_healthy
+    environment:
+      - CLUSTER_NAME=ecommerce_cluster
+      - CORE_CONF_fs_defaultFS=hdfs://ecommerce-namenode:9000
+    volumes:
+      - datanode:/hadoop/dfs/data
+
+  spark-master:
+    image: bde2020/spark-master:3.1.1-hadoop3.2
+    container_name: ecommerce-spark-master
+    hostname: ecommerce-spark-master
+    networks:
+      - ecommerce-network
+    environment:
+      - INIT_DAEMON_STEP=setup_spark
+    ports:
+      - "8082:8080"
+      - "7078:7077"
+    volumes:
+      - ../src:/app/src
+      - ../data:/app/data
+      - ../results:/app/results
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8080"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+
+  spark-worker:
+    image: bde2020/spark-worker:3.1.1-hadoop3.2
+    container_name: ecommerce-spark-worker
+    hostname: ecommerce-spark-worker
+    networks:
+      - ecommerce-network
+    depends_on:
+      spark-master:
+        condition: service_healthy
+    environment:
+      - "SPARK_MASTER=spark://ecommerce-spark-master:7077"
+    volumes:
+      - ../src:/app/src
+      - ../data:/app/data
+      - ../results:/app/results
+    ports:
+      - "8081:8081"
+
+networks:
+  ecommerce-network:
+    driver: bridge
+
+volumes:
+  namenode:
+  datanode:
