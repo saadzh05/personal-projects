@@ -1,0 +1,223 @@
+@import './tokens.css';
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  *, *::before, *::after { box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  html, body, #root {
+    height: 100%;
+    margin: 0;
+  }
+
+  body {
+    background: var(--bg);
+    color: var(--ink);
+    font-family: var(--font-body);
+    font-size: 15px;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  h1, h2, h3, h4 {
+    font-family: var(--font-display);
+    color: var(--ink);
+    line-height: 1.15;
+    letter-spacing: -0.01em;
+  }
+
+  /* Custom scrollbar */
+  ::-webkit-scrollbar { width: 5px; }
+  ::-webkit-scrollbar-track { background: var(--bg-section); }
+  ::-webkit-scrollbar-thumb { background: var(--border-dark); border-radius: 4px; }
+}
+
+@layer components {
+
+  /* ── Page wrapper ── */
+  .page-container {
+    max-width: var(--max-w);
+    margin: 0 auto;
+    padding: 0 2rem;
+  }
+
+  /* ── Hero banner ── */
+  .page-hero {
+    background: var(--bg-dark);
+    color: #fff;
+    padding: 3.5rem 0 3rem;
+  }
+
+  .page-hero-inner {
+    max-width: var(--max-w);
+    margin: 0 auto;
+    padding: 0 2rem;
+  }
+
+  /* ── Section ── */
+  .content-section {
+    padding: 3rem 0;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .content-section:last-child { border-bottom: none; }
+
+  .alt-section {
+    background: var(--bg-section);
+  }
+
+  /* ── Cards ── */
+  .stat-card {
+    background: var(--bg-white);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-md);
+    padding: 1.5rem;
+    box-shadow: var(--shadow-sm);
+    transition: box-shadow 0.2s, transform 0.2s;
+  }
+
+  .stat-card:hover {
+    box-shadow: var(--shadow-md);
+    transform: translateY(-2px);
+  }
+
+  .stat-card-red {
+    background: var(--red-pale);
+    border-color: rgba(193,39,45,0.2);
+  }
+
+  .stat-card-green {
+    background: var(--green-pale);
+    border-color: rgba(0,98,51,0.2);
+  }
+
+  .stat-card-gold {
+    background: var(--gold-pale);
+    border-color: rgba(184,134,11,0.2);
+  }
+
+  .stat-card-blue {
+    background: var(--blue-pale);
+    border-color: rgba(29,78,216,0.2);
+  }
+
+  /* ── Chart wrapper ── */
+  .chart-wrap {
+    background: var(--bg-white);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-md);
+    box-shadow: var(--shadow-sm);
+    overflow: hidden;
+  }
+
+  /* ── Section label ── */
+  .section-label {
+    display: inline-block;
+    font-family: var(--font-body);
+    font-size: 0.65rem;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--red);
+    margin-bottom: 0.75rem;
+  }
+
+  /* ── Divider ── */
+  .ruled {
+    border: none;
+    border-top: 2px solid var(--ink);
+    margin-bottom: 1.25rem;
+  }
+
+  .ruled-thin {
+    border: none;
+    border-top: 1px solid var(--border);
+    margin: 2rem 0;
+  }
+
+  /* ── Tag / badge ── */
+  .tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.25rem;
+    font-size: 0.7rem;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    padding: 0.25rem 0.75rem;
+    border-radius: 2px;
+    background: var(--bg-section);
+    color: var(--muted);
+    border: 1px solid var(--border);
+  }
+
+  /* ── Nav tabs ── */
+  .nav-tab {
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+    padding: 0.5rem 0;
+    font-size: 0.8125rem;
+    font-weight: 600;
+    letter-spacing: 0.03em;
+    color: var(--muted);
+    border-bottom: 2.5px solid transparent;
+    transition: color 0.15s, border-color 0.15s;
+    text-decoration: none;
+    white-space: nowrap;
+  }
+
+  .nav-tab:hover {
+    color: var(--ink);
+  }
+
+  .nav-tab-active {
+    color: var(--red);
+    border-bottom-color: var(--red);
+  }
+
+  /* ── Fact row ── */
+  .fact-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 2px;
+    background: var(--border);
+  }
+
+  .fact-cell {
+    background: var(--bg-white);
+    padding: 1rem 1.25rem;
+  }
+
+  /* ── Prose ── */
+  .body-text p {
+    color: var(--ink-soft);
+    line-height: 1.8;
+    margin-bottom: 1rem;
+    max-width: 65ch;
+    font-size: 0.9375rem;
+  }
+
+  /* ── Mono number ── */
+  .mono-num {
+    font-family: var(--font-mono);
+    font-variant-numeric: tabular-nums;
+  }
+
+  /* ── Source chip ── */
+  .source-chip {
+    display: inline-flex;
+    align-items: center;
+    font-family: var(--font-mono);
+    font-size: 0.65rem;
+    color: var(--muted);
+    border: 1px solid var(--border);
+    border-radius: 2px;
+    padding: 0.15rem 0.5rem;
+    background: var(--bg-white);
+  }
+}

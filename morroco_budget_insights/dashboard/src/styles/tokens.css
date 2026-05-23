@@ -1,0 +1,49 @@
+/* ── Design Tokens — Budget Maroc 2026 (Editorial Theme) ── */
+
+:root {
+  /* ── Backgrounds ── */
+  --bg:           #FAFAF8;
+  --bg-white:     #FFFFFF;
+  --bg-section:   #F4F1EB;
+  --bg-dark:      #0F1117;
+
+  /* ── Text ── */
+  --ink:          #0F1117;
+  --ink-soft:     #3D3D3D;
+  --muted:        #7A7A8C;
+  --muted-light:  #B0B0BC;
+
+  /* ── Brand — Moroccan flag ── */
+  --red:          #C1272D;
+  --red-dark:     #8B1A1D;
+  --red-pale:     #FBE8E8;
+  --green:        #006233;
+  --green-dark:   #004825;
+  --green-pale:   #E6F2EC;
+
+  /* ── Financial accents ── */
+  --gold:         #B8860B;
+  --gold-pale:    #FFF8E6;
+  --amber:        #D97706;
+  --blue:         #1D4ED8;
+  --blue-pale:    #EFF6FF;
+
+  /* ── Borders ── */
+  --border:       #E2DDD5;
+  --border-dark:  #C8C2B8;
+
+  /* ── Typography ── */
+  --font-display: 'Playfair Display', Georgia, serif;
+  --font-body:    'Inter', system-ui, sans-serif;
+  --font-mono:    'JetBrains Mono', 'Menlo', monospace;
+
+  /* ── Sizing ── */
+  --max-w:        1280px;
+  --radius-sm:    4px;
+  --radius-md:    8px;
+
+  /* ── Shadows ── */
+  --shadow-sm:    0 1px 3px rgba(0,0,0,0.06), 0 1px 2px rgba(0,0,0,0.04);
+  --shadow-md:    0 4px 12px rgba(0,0,0,0.08), 0 2px 4px rgba(0,0,0,0.04);
+  --shadow-lg:    0 12px 40px rgba(0,0,0,0.10), 0 4px 12px rgba(0,0,0,0.06);
+}
